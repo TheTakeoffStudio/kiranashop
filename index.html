@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirana Shop - POS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f7;
+            color: #1a1a1a;
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+
+        /* Header */
+        header {
+            background: #f5f5f7;
+            padding: 20px 16px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shop-info h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+
+        .shop-info p {
+            font-size: 0.875rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .header-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .notification {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #ff3b30;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Card - Purple Gradient */
+        .main-card {
+            background: linear-gradient(135deg, #667eea 0%, #4d5ae0 100%);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 16px 24px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .day-info h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .day-info p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .day-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .total-sales-label {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .total-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .no-sales {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 24px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 6px;
+        }
+
+        .stat-box .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-box .stat-value.profit {
+            color: #4ade80;
+        }
+
+        /* Section Headers */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 16px 16px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            padding: 0 16px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 20px;
+            width: 92px;
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e8e8e8;
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            background: #f2f2f7;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .action-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .action-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        /* Ledger */
+        .ledger {
+            padding: 0 16px 24px;
+        }
+
+        .ledger-cards {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .ledger-card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e8e8e8;
+        }
+
+        .ledger-card.up {
+            border-top: 4px solid #ff3b30;
+        }
+
+        .ledger-card.down {
+            border-top: 4px solid #4ade80;
+        }
+
+        .ledger-arrow {
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .ledger-arrow.up {
+            color: #ff3b30;
+        }
+
+        .ledger-arrow.down {
+            color: #4ade80;
+        }
+
+        .ledger-label {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .ledger-amount {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .ledger-amount.up {
+            color: #ff3b30;
+        }
+
+        .ledger-amount.down {
+            color: #4ade80;
+        }
+
+        .ledger-sub {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 6px;
+        }
+
+        /* Recent Transactions */
+        .transactions {
+            padding: 0 16px 24px;
+        }
+
+        .transactions-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e8e8e8;
+            text-align: center;
+            color: #999;
+        }
+
+        .transactions-card p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e8e8e8;
+            padding: 12px 16px 20px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #999;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-item i {
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .nav-center {
+            position: relative;
+        }
+
+        .nav-center-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #4d5ae0);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            margin-bottom: 6px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Inventory Section */
+        .inventory-section {
+            padding: 0 16px 24px;
+        }
+
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .inventory-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .inventory-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .inventory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e8e8e8;
+            text-align: center;
+        }
+
+        .inventory-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .inventory-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .inventory-stock {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .low-stock {
+            color: #ff3b30;
+            font-weight: 700;
+        }
+
+        /* Order Summary Modal */
+        .order-summary {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 24px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s;
+            display: none;
+        }
+
+        .order-summary.show {
+            transform: translateY(0);
+        }
+
+        .order-summary h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        .order-items {
+            margin-bottom: 16px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .btn-success {
+            background: #4ade80;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1a1a1a;
+        }
+
+        .close-btn {
+            background: transparent;
+            color: #666;
+            border: 1px solid #ddd;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="shop-info">
+            <h1>Kirana Shop</h1>
+            <p>Counter 1</p>
+        </div>
+        <div class="notification">
+            <i>🔔</i>
+            <div class="notification-badge">1</div>
+        </div>
+    </header>
+
+    <!-- Main Card -->
+    <div class="main-card">
+        <div class="day-header">
+            <div class="day-info">
+                <h2>Today</h2>
+                <p>Wed, 16 Dec 2026</p>
+            </div>
+            <span class="day-badge">Day open</span>
+        </div>
+        <span class="total-sales-label">Total sales</span>
+        <div class="total-amount">₹0.00</div>
+        <p class="no-sales">No sales yet today</p>
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-label">Profit</div>
+                <div class="stat-value profit">₹0.00</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Items sold</div>
+                <div class="stat-value">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Bills</div>
+                <div class="stat-value">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <h2 class="section-title">Quick actions</h2>
+    <div class="quick-actions">
+        <div class="action-card">
+            <div class="action-icon">📷</div>
+            <div class="action-label">Scan</div>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">⚙️</div>
+            <div class="action-label">Add Product</div>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">🛒</div>
+            <div class="action-label">New Sale</div>
+        </div>
+        <div class="action-card">
+            <div class="action-icon">🧾</div>
+            <div class="action-label">Bill History</div>
+        </div>
+    </div>
+
+    <!-- Ledger -->
+    <h2 class="section-title">Ledger</h2>
+    <div class="ledger">
+        <div class="ledger-cards">
+            <div class="ledger-card down">
+                <div class="ledger-arrow down">↓ You'll get</div>
+                <div class="ledger-amount down">₹0.00</div>
+                <div class="ledger-sub">No customer dues</div>
+            </div>
+            <div class="ledger-card up">
+                <div class="ledger-arrow up">↑ You'll give</div>
+                <div class="ledger-amount up">₹0.00</div>
+                <div class="ledger-sub">No supplier dues</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <h2 class="section-title">Recent transactions</h2>
+    <div class="transactions">
+        <div class="transactions-card">
+            <p>No transactions yet.</p>
+            <p style="font-size: 0.85rem; margin-top: 4px;">Complete a sale and it will appear here</p>
+        </div>
+    </div>
+
+    <!-- Inventory Section -->
+    <div class="inventory-section">
+        <div class="inventory-header">
+            <h3>Inventory</h3>
+            <div class="inventory-cart-count">0 items</div>
+        </div>
+        <div class="inventory-cards">
+            <div class="inventory-card">
+                <h4>Products</h4>
+                <div class="inventory-value">15</div>
+                <div class="inventory-stock">Low stock alert</div>
+            </div>
+            <div class="inventory-card">
+                <h4>Stock</h4>
+                <div class="inventory-value">84</div>
+                <div class="inventory-stock">Healthy</div>
+            </div>
+            <div class="inventory-card">
+                <h4>Transactions</h4>
+                <div class="inventory-value">0</div>
+                <div class="inventory-stock">No activity</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary Modal -->
+    <div id="orderSummary" class="order-summary">
+        <div class="close-btn" onclick="closeOrder()">×</div>
+        <div style="padding: 20px;">
+            <h3>Order Summary</h3>
+            <div id="orderItems" class="order-items">
+                <!-- Order items will be added here -->
+            </div>
+            <div class="order-total">
+                <span>Total:</span>
+                <span id="orderTotal">₹0</span>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button class="btn btn-success" style="flex: 1;" onclick="processOrder()">Complete Order</button>
+                <button class="btn btn-secondary" style="flex: 1;" onclick="closeOrder()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-item active">
+            <i>🏠</i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item">
+            <i>📦</i>
+            <span>Products</span>
+        </div>
+        <div class="nav-item">
+            <i>📦</i>
+            <span>Inventory</span>
+        </div>
+        <div class="nav-item">
+            <i>📓</i>
+            <span>Daybook</span>
+        </div>
+        <div class="nav-item">
+            <i>⚙️</i>
+            <span>More</span>
+        </div>
+    </nav>
+
+    <script>
+        // Order summary functionality
+        let selectedProducts = [];
+
+        function selectProduct(name, price, image) {
+            const existing = selectedProducts.find(p => p.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                selectedProducts.push({ name, price: parseInt(price.replace('₹', '')), qty: 1, image });
+            }
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            const container = document.getElementById('orderItems');
+            const totalEl = document.getElementById('orderTotal');
+
+            container.innerHTML = '';
+            let total = 0;
+
+            selectedProducts.forEach(product => {
+                const itemEl = document.createElement('div');
+                itemEl.style.display = 'flex';
+                itemEl.style.justifyContent = 'space-between';
+                itemEl.style.marginBottom = '8px';
+                itemEl.innerHTML = `
+                    <span>${product.name} x${product.qty}</span>
+                    <span>₹${product.price * product.qty}</span>
+                `;
+                container.appendChild(itemEl);
+                total += product.price * product.qty;
+            });
+
+            totalEl.textContent = `₹${total}`;
+        }
+
+        function openOrder() {
+            document.getElementById('orderSummary').classList.add('show');
+        }
+
+        function closeOrder() {
+            document.getElementById('orderSummary').classList.remove('show');
+            selectedProducts = [];
+        }
+
+        function processOrder() {
+            if (selectedProducts.length === 0) {
+                alert('Please add items to your order first!');
+                return;
+            }
+
+            alert('Order processed successfully! Total: ₹' + document.getElementById('orderTotal').textContent);
+            closeOrder();
+            // Reset daily stats for demo
+            document.querySelector('.stat-card:nth-child(1) .value').textContent = '₹12,450';
+            document.querySelector('.stat-card:nth-child(2) .value').textContent = '84';
+        }
+
+        // Open order summary on clicking total
+        document.addEventListener('dblclick', () => {
+            if (selectedProducts.length > 0) {
+                openOrder();
+            }
+        });
+
+        // Quick actions functionality
+        document.querySelectorAll('.action-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const action = this.querySelector('.action-label').textContent;
+
+                if (action === 'Scan') {
+                    alert('Scan functionality would start here');
+                } else if (action === 'Add Product') {
+                    alert('Add Product functionality would start here');
+                } else if (action === 'New Sale') {
+                    openOrder();
+                } else if (action === 'Bill History') {
+                    alert('Bill History functionality would start here');
+                }
+            });
+        });
+
+        // Inventory section functionality
+        document.querySelectorAll('.inventory-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const action = this.querySelector('h4').textContent;
+
+                if (action === 'Products') {
+                    alert('Products inventory management would start here');
+                } else if (action === 'Stock') {
+                    alert('Stock management would start here');
+                } else if (action === 'Transactions') {
+                    alert('Transaction history would start here');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
